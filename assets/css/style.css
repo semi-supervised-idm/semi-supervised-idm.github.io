@@ -436,6 +436,9 @@ footer strong { color: var(--ink); }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .hero { padding-top: 52px; }
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 360px; margin-inline: auto; }
+  .links .btn { justify-content: center; padding-inline: 4px; gap: 5px; font-size: 14px; }
+  .links .btn small { font-size: 10px; }
   .scene-stage { padding: 18px 12px 10px; }
   .metrics { grid-template-columns: 1fr; }
   .metric, .metric + .metric { padding: 18px 0 14px; border-left: 0; }
