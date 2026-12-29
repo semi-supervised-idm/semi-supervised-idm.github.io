@@ -286,6 +286,19 @@
     ).observe(video);
   });
 
+  /* ---------- Robots: the buttons choose the task; the clips of that task start together from the beginning ---------- */
+  const robotButtons = [...document.querySelectorAll("[data-robot-task]")];
+  robotButtons.forEach((button) =>
+    button.addEventListener("click", () => {
+      robotButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      document.querySelectorAll(".robot-row").forEach((row) => {
+        const chosen = row.dataset.task === button.dataset.robotTask;
+        if (chosen && row.hidden) row.querySelectorAll("video").forEach((video) => (video.currentTime = 0));
+        row.hidden = !chosen; // hidden clips pause and stay unloaded (see the observer above)
+      });
+    })
+  );
+
   /* ---------- Copy BibTeX ---------- */
   const copyButton = document.getElementById("copy-bib");
   if (copyButton) {

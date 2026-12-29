@@ -430,14 +430,14 @@
       <div class="gallery" id="gallery">
         <figure class="video-tile" data-kind="policy">
           <div class="video-frame is-pair">
-            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/pair_pick_place.jpg" aria-label="Top: a human placing two cans in a basket. Bottom: the robot policy trained only on human data doing the same">
-              <source src="assets/video/pair_pick_place.mp4" type="video/mp4">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/pair_cap.jpg" aria-label="Top: a human pulling the cap off a marker. Bottom: the robot policy trained only on human data doing the same">
+              <source src="assets/video/pair_cap.mp4" type="video/mp4">
             </video>
             <span class="vf-chip vf-top vf-right">Human demonstration</span>
             <span class="vf-seam"><b aria-hidden="true">&darr;</b><span>Labeled by our IDM,<br>used to train the policy</span></span>
             <span class="vf-chip vf-bottom vf-left">Policy (human data only)</span>
           </div>
-          <figcaption><strong>Pick &amp; Place</strong><span>Both cans placed in the basket.</span></figcaption>
+          <figcaption><strong>Cap Removal</strong><span>Marker lifted and its cap pulled off.</span></figcaption>
         </figure>
         <figure class="video-tile" data-kind="policy">
           <div class="video-frame is-pair">
@@ -452,17 +452,6 @@
         </figure>
         <figure class="video-tile" data-kind="policy">
           <div class="video-frame is-pair">
-            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/pair_cap.jpg" aria-label="Top: a human pulling the cap off a marker. Bottom: the robot policy trained only on human data doing the same">
-              <source src="assets/video/pair_cap.mp4" type="video/mp4">
-            </video>
-            <span class="vf-chip vf-top vf-right">Human demonstration</span>
-            <span class="vf-seam"><b aria-hidden="true">&darr;</b><span>Labeled by our IDM,<br>used to train the policy</span></span>
-            <span class="vf-chip vf-bottom vf-left">Policy (human data only)</span>
-          </div>
-          <figcaption><strong>Cap Removal</strong><span>Marker lifted and its cap pulled off.</span></figcaption>
-        </figure>
-        <figure class="video-tile" data-kind="policy">
-          <div class="video-frame is-pair">
             <video data-autoplay muted loop playsinline preload="none" poster="assets/video/pair_cup.jpg" aria-label="Top: a human hanging two cups on a rack. Bottom: the robot policy trained only on human data doing the same">
               <source src="assets/video/pair_cup.mp4" type="video/mp4">
             </video>
@@ -471,6 +460,137 @@
             <span class="vf-chip vf-bottom vf-left">Policy (human data only)</span>
           </div>
           <figcaption><strong>Hanging Cup</strong><span>Both cups hung on the hooks.</span></figcaption>
+        </figure>
+        <figure class="video-tile" data-kind="policy">
+          <div class="video-frame is-pair">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/pair_pick_place.jpg" aria-label="Top: a human placing two cans in a basket. Bottom: the robot policy trained only on human data doing the same">
+              <source src="assets/video/pair_pick_place.mp4" type="video/mp4">
+            </video>
+            <span class="vf-chip vf-top vf-right">Human demonstration</span>
+            <span class="vf-seam"><b aria-hidden="true">&darr;</b><span>Labeled by our IDM,<br>used to train the policy</span></span>
+            <span class="vf-chip vf-bottom vf-left">Policy (human data only)</span>
+          </div>
+          <figcaption><strong>Pick &amp; Place</strong><span>Both cans placed in the basket.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="result-group" id="robots" aria-labelledby="robots-heading">
+      <div class="gallery-head">
+        <div>
+          <h3 id="robots-heading">Same action labels, different robots</h3>
+          <p class="gallery-lead">Our IDM labels gripper motion, not robot commands, so the <strong>same human demonstrations</strong> train policies for different robots. A linear adapter then maps the predicted motion to each robot&rsquo;s commands.</p>
+        </div>
+        <div class="filter" role="group" aria-label="Choose a task">
+          <button type="button" data-robot-task="cap" aria-pressed="true">Cap Removal</button>
+          <button type="button" data-robot-task="towel" aria-pressed="false">Folding Towel</button>
+          <button type="button" data-robot-task="cup" aria-pressed="false">Hanging Cup</button>
+          <button type="button" data-robot-task="pick_place" aria-pressed="false">Pick &amp; Place</button>
+        </div>
+      </div>
+
+      <div class="robot-row" data-task="cap">
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/cap_fr3.jpg" aria-label="Franka FR3 pulling the cap off a marker, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/cap_fr3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Franka FR3</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/cap_ur5e.jpg" aria-label="UR5e pulling the cap off a marker, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/cap_ur5e.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>UR5e</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/cap_vega.jpg" aria-label="Vega pulling the cap off a marker, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/cap_vega.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Vega</strong></figcaption>
+        </figure>
+      </div>
+      <div class="robot-row" data-task="towel" hidden>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/towel_fr3.jpg" aria-label="Franka FR3 folding a towel, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/towel_fr3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Franka FR3</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/towel_ur5e.jpg" aria-label="UR5e folding a towel, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/towel_ur5e.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>UR5e</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/towel_vega.jpg" aria-label="Vega folding a towel, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/towel_vega.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Vega</strong></figcaption>
+        </figure>
+      </div>
+      <div class="robot-row" data-task="cup" hidden>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/cup_fr3.jpg" aria-label="Franka FR3 hanging two cups on hooks, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/cup_fr3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Franka FR3</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/cup_ur5e.jpg" aria-label="UR5e hanging two cups on hooks, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/cup_ur5e.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>UR5e</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/cup_vega.jpg" aria-label="Vega hanging two cups on hooks, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/cup_vega.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Vega</strong></figcaption>
+        </figure>
+      </div>
+      <div class="robot-row" data-task="pick_place" hidden>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/pick_place_fr3.jpg" aria-label="Franka FR3 placing two cans in a basket, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/pick_place_fr3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Franka FR3</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/pick_place_ur5e.jpg" aria-label="UR5e placing two cans in a basket, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/pick_place_ur5e.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>UR5e</strong></figcaption>
+        </figure>
+        <figure class="video-tile">
+          <div class="video-frame">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/video/robots/pick_place_vega.jpg" aria-label="Vega placing two cans in a basket, controlled by a policy trained only on human data">
+              <source src="assets/video/robots/pick_place_vega.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><strong>Vega</strong></figcaption>
         </figure>
       </div>
     </section>
