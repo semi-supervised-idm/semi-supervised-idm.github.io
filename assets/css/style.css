@@ -338,6 +338,7 @@ a.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--human-light
   gap: 44px; align-items: center;
 }
 .split h3, .result-head h3, .gallery-head h3, .analysis-head h3 { font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.15; }
+.split-text h3 { text-wrap: balance; }
 .split-text p { margin-top: 14px; color: #3b3f48; }
 
 /* ---------- Accuracy ---------- */
@@ -435,6 +436,8 @@ footer strong { color: var(--ink); }
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
+  /* The longer line, "robot–human co-trained student", is up to 14.3em wide: keep it on one line on phones. */
+  #method .section-heading h2 { font-size: min(30px, calc((100vw - 40px) / 14.4)); }
   .hero { padding-top: 52px; }
   .links { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 360px; margin-inline: auto; }
   .links .btn { justify-content: center; padding-inline: 4px; gap: 5px; font-size: 14px; }
@@ -585,6 +588,8 @@ footer strong { color: var(--ink); }
 .vf-left { left: 8px; }
 .vf-right { right: 8px; }
 .video-tile figcaption strong { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.policy-chart { margin-top: 40px; }
+.policy-chart .chart-result { margin-bottom: 16px; color: #3b3f48; font-size: 17px; line-height: 1.5; }
 @media (max-width: 620px) {
   .data-recipe { width: 100%; }
 }

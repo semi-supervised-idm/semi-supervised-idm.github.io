@@ -264,7 +264,7 @@
   <div class="wrap">
     <div class="section-heading">
       <p class="eyebrow">Method</p>
-      <h2>Robot-trained teacher, robot–human co-trained student</h2>
+      <h2>Robot-trained teacher,<br>robot–human co-trained student</h2>
       <p>Two training stages turn unlabeled human videos into training data for the IDM itself.</p>
     </div>
 
@@ -404,17 +404,6 @@
       </figure>
     </section>
 
-    <section class="result-group" aria-labelledby="policy-heading">
-      <div class="result-head">
-        <h3 id="policy-heading">Policy learning from human demonstrations</h3>
-        <p>Trained only on IDM-labeled human demonstrations, with <strong>no robot data</strong>, the policy reaches <strong>57%</strong> average progress success, close to <strong>70%</strong> when fine-tuned on robot demonstrations.</p>
-      </div>
-      <figure class="figure-card chart-card reveal-up">
-        <div class="figure-scroll"><img src="assets/img/policy_rate.webp" width="1500" height="703" alt="Policy progress success rate on Pick and Place, Folding Towel, Cap Removal, and Hanging Cup for policies fine-tuned on human or robot demonstrations." loading="lazy"></div>
-        <figcaption><strong>Policy progress success rate.</strong> Fine-tuned on 100 human or 100 robot demonstrations per task. Bars: mean over three seeds; dots: single seeds.</figcaption>
-      </figure>
-    </section>
-
     <section class="result-group" aria-labelledby="videos-heading">
       <div class="gallery-head">
         <div>
@@ -469,6 +458,14 @@
           <figcaption><strong>Pick &amp; Place</strong><span>Both cans placed in the basket.</span></figcaption>
         </figure>
       </div>
+
+      <figure class="figure-card chart-card policy-chart reveal-up">
+        <div class="figure-scroll"><img src="assets/img/policy_rate.webp" width="1500" height="703" alt="Policy progress success rate on Pick and Place, Folding Towel, Cap Removal, and Hanging Cup for policies fine-tuned on human or robot demonstrations." loading="lazy"></div>
+        <figcaption>
+          <p class="chart-result">Trained only on IDM-labeled human demonstrations, with <strong>no robot data</strong>, the policy reaches <strong>57%</strong> average progress success, close to <strong>70%</strong> when fine-tuned on robot demonstrations.</p>
+          <p><strong>Policy progress success rate.</strong> Fine-tuned on 100 human or 100 robot demonstrations per task. Bars: mean over three seeds; dots: single seeds.</p>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="result-group" id="robots" aria-labelledby="robots-heading">
