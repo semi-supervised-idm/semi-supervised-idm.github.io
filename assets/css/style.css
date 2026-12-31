@@ -393,6 +393,7 @@ a.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--human-light
 }
 
 /* ---------- BibTeX ---------- */
+#bib { white-space: pre-wrap; }
 .bib-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .copy { padding: 6px 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); font-size: 14px; font-weight: 700; }
 .copy:hover { border-color: var(--ink); }
